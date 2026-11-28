@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import NewsletterForm from "@/components/newsletter-form";
 import WorldClock from "@/components/world-clock";
+import VideoSection from "@/components/video-section";
 import {
   ArrowRight, Globe2, Heart, MapPin, Menu, Search, ShieldCheck,
   Users, X, Home, PawPrint, GraduationCap, Palette, Sailboat,
@@ -317,7 +318,9 @@ export default function HomePage() {
         </a>
       </section>
 
-      {/* HOW IT WORKS */}
+      <VideoSection />
+
+     {/* HOW IT WORKS */}
       <section className="bg-emerald-950 py-24 text-white">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="mx-auto mb-16 max-w-2xl text-center">
