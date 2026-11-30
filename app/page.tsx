@@ -101,7 +101,7 @@ export default function HomePage() {
   const [destination, setDestination] = useState("");
   const [category, setCategory] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [shareUrl, setShareUrl] = useState("https://travailaway-platform.hostless.app");
+  const [shareUrl, setShareUrl] = useState("https://www.travailaway.info");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
