@@ -6,7 +6,7 @@ const SHARE_TEXT =
   "Travailaway: travel, connect and experience. Join a community built on cultural exchange.";
 
 export default function ShareCard() {
-  const [url, setUrl] = useState("https://travailaway-platform.hostless.app");
+const [url, setUrl] = useState("https://www.travailaway.info");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
