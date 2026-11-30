@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/site-header";
@@ -59,6 +60,24 @@ const BANNERS: Record<
 
 export function generateStaticParams() {
   return Object.keys(INFO_PAGES).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const page = INFO_PAGES[slug];
+  if (!page) return {};
+  const description =
+    page.intro.length > 155
+      ? page.intro.slice(0, 152).trimEnd() + "..."
+      : page.intro;
+  return {
+    title: page.title + " | Travailaway",
+    description,
+  };
 }
 
 export default async function InfoPageRoute({
