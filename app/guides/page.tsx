@@ -46,7 +46,7 @@ const GUIDES: { title: string; text: string; href: string; tag: string }[] = [
 export default function GuidesPage() {
   return (
     <main className="min-h-screen bg-white text-slate-800">
-      48      <SiteHeader />
+            <SiteHeader />
 
       <PageBanner
         image="https://images.unsplash.com/photo-1777227684984-209ff9b253ad?auto=format&fit=crop&w=1600&q=70"
