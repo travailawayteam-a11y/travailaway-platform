@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
+  import PageBanner from "@/components/page-banner";
 
 export const metadata: Metadata = {
   title: "Travel guides | Travailaway",
@@ -45,7 +46,13 @@ const GUIDES: { title: string; text: string; href: string; tag: string }[] = [
 export default function GuidesPage() {
   return (
     <main className="min-h-screen bg-white text-slate-800">
-      <SiteHeader />
+      48      <SiteHeader />
+
+      <PageBanner
+        image="https://images.unsplash.com/photo-1777227684984-209ff9b253ad?auto=format&fit=crop&w=1600&q=70"
+       message="Your guide to volunteering abroad."
+       subtitle="Practical guides for travellers and hosts"
+     />
 
       <section className="mx-auto max-w-4xl px-5 py-12 md:py-16">
         <p className="text-sm font-semibold uppercase tracking-wide text-[#176b50]">
