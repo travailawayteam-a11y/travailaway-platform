@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
-
+ import PageBanner from "@/components/page-banner";
 export const metadata: Metadata = {
   title: "Volunteer in Europe with free accommodation | Travailaway",
   description:
@@ -57,6 +57,12 @@ export default function VolunteerInEuropePage() {
   return (
     <main className="min-h-screen bg-white text-slate-800">
       <SiteHeader />
+
+      <PageBanner
+        image="https://images.unsplash.com/photo-1753554724395-c22ad539178e?auto=format&fit=crop&w=1600&q=70"
+        message="Volunteer in Europe."
+        subtitle="Free accommodation in exchange for a few hours of help"
+      />
 
       <article className="mx-auto max-w-3xl px-5 py-12 md:py-16">
         <p className="text-sm font-semibold uppercase tracking-wide text-[#176b50]">
