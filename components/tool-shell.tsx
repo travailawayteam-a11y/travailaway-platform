@@ -11,16 +11,59 @@ type Props = {
   children: ReactNode;
 };
 
+const IMG = "?auto=format&fit=crop&w=1600&q=70";
+const U = "https://images.unsplash.com/";
+
+type Banner = { image: string; message: string; subtitle: string };
+
+// Each tool gets its own photo, chosen by the page title.
+// All photos are free under the Unsplash License.
+const BANNERS: Record<string, Banner> = {
+  "My trip": {
+    image: U + "photo-1646303297330-17073f7823c3" + IMG,
+    message: "Your next adventure starts here.",
+    subtitle: "Plan it, count down to it, and remember it.",
+  },
+  "Time zone planner": {
+    image: U + "photo-1639992309590-82a5aadafc48" + IMG,
+    message: "Connect across the world.",
+    subtitle: "Find a time that works for you and your host.",
+  },
+  "Travel journal": {
+    image: U + "photo-1558478551-aca3709bb312" + IMG,
+    message: "Remember every moment.",
+    subtitle: "Write a few lines about each day.",
+  },
+  "Packing list for volunteering abroad": {
+    image: U + "photo-1710031407576-135a680d6e10" + IMG,
+    message: "Pack light. Travel far.",
+    subtitle: "Everything you need for a stay with a host.",
+  },
+  "Currency converter": {
+    image: U + "photo-1758551737979-561178bb5588" + IMG,
+    message: "Know what it costs.",
+    subtitle: "Latest reference rates for 35+ currencies.",
+  },
+};
+
+const DEFAULT_BANNER: Banner = {
+  image: U + "photo-1530047139082-5435ca3c4614" + IMG,
+  message: "Plan it. Pack it. Go.",
+  subtitle: "Free tools for your next adventure",
+};
+
 // Shared page layout for our free travel tools.
 export default function ToolShell({ kicker, title, intro, children }: Props) {
+  const banner = BANNERS[title] ?? DEFAULT_BANNER;
+
   return (
     <main className="min-h-screen bg-white text-slate-800">
       <SiteHeader />
 
       <PageBanner
-        image="https://images.unsplash.com/photo-1530047139082-5435ca3c4614?auto=format&fit=crop&w=1600&q=70"
-        message="Plan it. Pack it. Go."
-        subtitle="Free tools for your next adventure"
+        image={banner.image}
+        message={banner.message}
+        subtitle={banner.subtitle}
       />
 
       <section className="mx-auto max-w-3xl px-5 py-12 md:py-16">
